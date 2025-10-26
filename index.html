@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventário</title>
+<style>
+    /* --- CSS existente (não mexer) --- */
+/* seu CSS já existente aqui */
+
+/* --- Responsividade --- */
+/* --- Base existente --- */
+/* (mantém seu CSS original) */
+
+/* Ajustes para mobile */
+@media (max-width: 768px) {
+    body {
+        margin: 5px;
+    }
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .accordion, .accordion1, .accordion2, .accordion3, .accordion4, .accordion5, .accordion6 {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 5px;
+        border-left: 1px solid #f7941d;
+        border-right: 1px solid #f7941d;
+        border-bottom: 1px solid #f7941d;
+    }
+
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    .group-title {
+        font-size: 18px;
+        padding: 6px;
+    }
+
+    .note {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 16px;
+    }
+
+    .accordion, .accordion1, .accordion2, .accordion3, .accordion4, .accordion5, .accordion6 {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .panel {
+        padding: 3px;
+    }
+
+    th, td {
+        font-size: 11px;
+        padding: 4px;
+    }
+
+    .group-title {
+        font-size: 16px;
+        padding: 5px;
+    }
+
+    .note {
+        font-size: 11px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 16px;
+    }
+
+    .accordion, .accordion1, .accordion2, .accordion3, .accordion4, .accordion5, .accordion6 {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .group-title {
+        font-size: 16px;
+        padding: 5px;
+    }
+
+    th, td {
+        font-size: 11px;
+        padding: 4px;
+    }
+
+    .note {
+        font-size: 11px;
+    }
+}
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f9f9f9;
+    }
+    h1 {
+        text-align: center;
+        color: #333;
+    }
+    .group-title {
+        font-weight: bold;
+        font-size: 20px;
+        margin-top: 30px;
+        padding: 8px;
+        color: white;
+        border-radius: 4px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 6px 8px;
+        text-align: left;
+    }
+    th {
+        background-color: rgba(0,0,0,0.1);
+    }
+    .note {
+        font-style: italic;
+        color: gray;
+        margin-top: 20px;
+    }
+
+    /* Cores por grupo */
+    .G1 { background-color: #3498db; } /* azul */
+    .G2 { background-color: #1b3d3f; } /* verde */
+    .G3 { background-color: #9b59b6; } /* roxo */
+    .G4 { background-color: #e67e22; } /* laranja */
+    .G5 { background-color: #e74c3c; } /* vermelho */
+    .G6 { background-color: #95a5a6; } /* cinza */
+    .accordion {
+
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.accordion1 {
+
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.accordion2 {
+
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.accordion3 {
+ 
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.accordion4 {
+  
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.accordion5 {
+  
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.accordion6 {
+ 
+    color: white;
+    cursor: pointer;
+    padding: 15px;
+    width: 98%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+.active, .accordion:hover {
+    background-color: #13e000;
+}
+
+/* Painel com scroll interno */
+.panel {
+    padding: 10px;
+    display: none;
+    background-color: white;
+    overflow-y: auto; /* scroll vertical */
+    max-height: 300px; /* altura máxima do painel antes de ativar scroll */
+    border-left: 2px solid #f7941d;
+    border-right: 2px solid #f7941d;
+    border-bottom: 2px solid #f7941d;
+    border-radius: 0 0 5px 5px;
+}
+
+/* Mantendo a tabela dentro do scroll */
+.panel table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.panel table th, .panel table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.panel table th {
+    background-color: #f2f2f2;
+}
+
+</style>
+</head>
+<body>
+
+<h1>Inventário de Pedra 90 2° Etapa</h1>
+
+<!-- G1 -->
+<div class="group-title G1 accordion">Grupo: G1 – Móveis e Utensílios</div>
+<table  class="panel">
+<thead>
+<tr>
+<th>Registro Patrimonial (RP)</th>
+<th>Detalhamento do Material</th>
+<th>Quantidade</th>
+<th>Número de Série</th>
+<th>Estado de Conservação</th>
+<th>Localização do Bem</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>091.001.000 a 091.001.043</td><td>Long com Enc, 5 assentos, três pés com desc para o braço de teci verm, C 2.70, A 64, P 49</td><td>44</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.044 a 091.001.049</td><td>Long com Enc, 3 assentos, três pés com desc para o braço de teci verm, C 1.70, A 64, P 49</td><td>6</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.050 a 091.001.061</td><td>Cadeira individual tecido vermelha Largura 47cm, Altura 64cm, Profundida 43 centímetros</td><td>12</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.062 a 091.001.070</td><td>Banco de madeira de gergilim, 3 pés C 2.90mt Altura 43cm, P 43cm sem verniz</td><td>9</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.071</td><td>Mesa estrutura de ferro topo de formica branca C 1.45metro, L 68Cm, A 73centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.072</td><td>Mesa aparador de pinus envernizada C 1.13metro, L 36centímetro, A 80centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.073</td><td>Pulpito de madeira e vidro marron escuro L 55centímetro, A 1.05metro, P 55centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.074</td><td>Pulpito de madeira e vidro marron escuro L 70centímetro, A 1.05metro, P 60centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.075</td><td>Armário baixo pequeno de formica branco, com 1 gaveta L 55cm, P 40cm, A 53cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.076</td><td>Mesa de madeira topo de formica branco C 2.30 metro, L 88cm, A 78cm, 6 pés</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.077</td><td>Mesa de madeira de pinus, C 1.85 Mt, L 67 Cm, A 78 Cm, (4 pés quadrados)</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.078</td><td>Armario de formica, Branco e preto A1.45 Mt, L 67 Cm, P 40 Cm, 4 Prateleiras, 2 Portas</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.079</td><td>Armário de Formica, A 1.40 Metro, L 60 Cm, P 35,5 Cm, Amarelo, 2 portas, 4 Prateleiras</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.080</td><td>Armário de Aço com vidros nas laterais e frente, 1 porta, Altura 1.75 mt, L 50 Cm, P 40 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.081</td><td>Amário de aço Prol, cinza, com 4 Prateleiras, 2 portas, A 2.00mts, L 90cm, P 40cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.082</td><td>Estante de aço Altura 1.98mt, L 92cm, P 30cm, 5 Prateleiras</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.083</td><td>Mesa inoxidável Comprimento 1.50 metro, Largura 62 centímetros, Altura 74 centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.084</td><td>Mesa de ferro com topo inoxidável, Comprimento 1.92 metro, Largura 90 cm, Altura 90cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.085</td><td>Mesa de ferro com topo de formica branca, C 1.45 metro, L 60 cm, A 73cm, 4 pés</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.086</td><td>Mesa de ferro com topo de formica branca, C 1.13 metro, L 36 cm, A 80cm, 4 pés</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.087 a 091.001.091</td><td>Banco de madeira de gergilim, 2 pés Compr 1.10mt Altura 43cm, P 34 cm sem verniz</td><td>5</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.092 a 091.001.102</td><td>Cadeiras plásticas Tramontina, branca, Altura 42cm, Largura 40cm, Profundidade 41cm</td><td>11</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.103</td><td>Mesa par escritório, cinza com 2 gavetas e chave, Comp 1.10 Metr, Alt 75 Cm, Larg 60 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.104 a 091.001.139</td><td>Conj. de Mesas Univ. estru fer,tp form brac C 60cm, L 45cm, A 65 com cads az, L 40cm, P 43cm</td><td>36</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.140</td><td>Bau de Compensado, cor Cinza, Comprimento 92 Cent, Altura 82 Cm, Prof 51 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.141</td><td>Bau de Compensado, cor Cinza, Altura 1.02Metr, Largura 60 Cm, Prof 40 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.142</td><td>Armario de formica, A1.09, L 60, P 40 Cor Marron</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.143 a 091.001.148</td><td>Bancos de Madeiras Pinus, 3 Pés, Comprim 2.50 Metros, Altura 45 Centím, Prof 35 Cent</td><td>6</td><td></td><td>A</td><td>l</td><td></td></tr>
+<!-- Itens originais/anteriores (exemplo parcial, mantenha/adicione conforme desejar) -->
+<tr><td>091.001.000 a 091.001.043</td><td>Long com Enc, 5 assentos, três pés com desc para o braço de teci verm, C 2.70, A 64, P 49</td><td>44</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.044 a 091.001.049</td><td>Long com Enc, 3 assentos, três pés com desc para o braço de teci verm, C 1.70, A 64, P 49</td><td>6</td><td></td><td>A</td><td>l</td><td></td></tr>
+
+<!-- Novos itens fornecidos -->
+<tr><td></td><td>Cadeiras plastica delfim, branca Altura 41cm, Largura 51cm, profundidade 43 cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Cadeiras plastica Atenada, branca, Altura 42cm, Largura 41cm, profundidade 43 cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Cadeiras plastica goiania, branca, Altura 42cm, Largura 40cm Profundidade 43cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Cadeiras Plasticas gardinot,branca, Altura 42cm, Largura 40cm, Profundidade 43cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Jog de Mes Inf, Plast, Verm A 45 Cm, C 45 Cm, L 45Cm, Com 4 cads, A 27 Cm, L 30 Cm, P 28 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Jog de Mes Inf, Plast, Az A 45 Cm, C 45 Cm, L 45Cm, Com 4 cads, A 27 Cm, L 30 Cm, P 28 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<!-- Grupo G2 – Som, Audiovisual, TI e Acessórios -->
+<div class="group-title G2 accordion">Grupo: G2 – Som, Audiovisual, TI e Acessórios</div>
+<table class="panel" border="1" cellpadding="5" cellspacing="0">
+<thead>
+<tr>
+<th>Registro Patrimonial (RP)</th>
+<th>Detalhamento do Material</th>
+<th>Quantidade</th>
+<th>Número de Série</th>
+<th>Estado de Conservação</th>
+<th>Localização do Bem</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>91.001.149</td><td>Mesa de Som, Sound, CRA, FT, 22 Canais</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.150</td><td>Mesa de Som PRO FX 22</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<tr><td>91.001.151</td><td>Toca CD, Pionner, Mix Ttrax</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.152 a 091.001.153</td><td>Filtro de Linha, Wi Recomex, Com 8 Entradas</td><td>2</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.154</td><td>Equalizador Digital Bring, JR</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.154</td><td>Equalizador Analogico, Cicloton</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.155</td><td>Cubo Meteoro Demolidor, FW B 80</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.156</td><td>Cubo Meteoro Demolidor, 30 CB</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.157 a 091.001.158</td><td>Caixa de Som Sub, STANER WHX 2000A</td><td>2</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.159 a 091.001.160</td><td>Caixa de Som, Retorno, STANER HX 5 300</td><td>2</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.161 a 091.001.162</td><td>Caixa de Som ATTAK, VRF 1230A</td><td>2</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.163 a 091.001.164</td><td>Caixa de som amplificada Staner 5R 315A</td><td>2</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.165</td><td>Medusa 12 Canais Wi Reconex</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.166</td><td>Conjunto de Retorno Staner HX 5500</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>091.001.167 a 091.001.174</td><td>Caixa Ativa Staner, VRV 206A</td><td>7</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.175</td><td>Caixa Ativa Staner, VRV 206A</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<tr><td>91.001.176 a 091.001.179</td><td>Direct Box, WDI 600</td><td>3</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.180</td><td>Direct Box, Law descap HBI</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.181</td><td>Potencia, Dob Som, GSA 2.400</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.182</td><td>Potencia, Dob Som, GSA 4000</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.183</td><td>Mesa de Som PRO FX 22</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<tr><td>91.001.184</td><td>Equalizador Analogico Beringer FBQ 3102</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<tr><td>91.001.185</td><td>Mesa de Som Watt Som 6 Canais</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91.001.186</td><td>Caixa de Som, Retorno 12", Sem Identificação</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<tr><td>91.001.187</td><td>Caixa de Som, Sub 15", Sem Identificação</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<tr><td>91.001.188</td><td>Caixa de Som, Wofer 15", Sem Identificação</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+<!-- exemplos originais -->
+<tr><td>91.001.149</td><td>Mesa de Som, Sound, CRA, FT, 22 Canais</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+
+<!-- Novos itens -->
+<tr><td></td><td>Conjunto de Microfone, UTC M SYSTEM, Com 2 Microfones</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Conj de microfone, Kadosh, Sem Fio, Com 2 Microfones, K 492M, Bi Volts</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Conj de microfone, TSI, UD 6000 UHF, Sem Fio Com 2 Microfones, Bi Volts</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Conj de Microfones, TSI</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Conj de Microfones, UTCM SYSTEM</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Computador CPU, Sem Identificaçao</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td>Monitor 14", Sem Identificaçao</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+
+<!-- G3 -->
+<div class="group-title G3 accordion">Grupo: G3 – Equipamentos Diversos</div>
+
+<table class="panel">
+  <thead>
+    <tr>
+      <th>Registro Patrimonial (RP)</th>
+      <th>Detalhamento do Material</th>
+      <th>Quantidade</th>
+      <th>Número de Série</th>
+      <th>Estado de Conservação</th>
+      <th>Localização do Bem</th>
+      <th>Observações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr><td>91.001.189</td><td>Condicionador de Ar, 10.000 BTUs, janela, sem identificação</td><td>1</td><td></td><td>E</td><td>l</td><td></td></tr>
+    <tr><td>91.001.190</td><td>Condicionador de Ar, Elgin, 60.000 BTUS, Split</td><td>1</td><td>NS 08744600</td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.191</td><td>Condicionador de Ar, Elgin, 60.000 BTUS, Split</td><td>1</td><td>NS 08744646</td><td>A</td><td>1</td><td></td></tr>
+    <tr><td>91.001.192</td><td>Condicionador de Ar, Elgin, 60.000 BTUS, Split</td><td>1</td><td>SN 08746599</td><td>A</td><td>1</td><td></td></tr>
+    <tr><td>91.001.193</td><td>Refrigerador, Eletrolux, 280 Litros, Branco</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.194</td><td>Frizer Vertical, Eletrolux, 180 Litros, Branco</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.195</td><td>Frizer Horizontal, Eletrolux, Cooler H 400, 400 Litros, Broco</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.196</td><td>Fogão Indust Venancio, Preto e Inox 6 Bocas com Forno C 1.08 Mt, L 74 Cm, Alt 80 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.197</td><td>Fogão Industrial 6 Bocas, Preto, Sem Forno Compr 1.07 Metr, Larg 73 Cm, Alt 81 Cm</td><td>1</td><td></td><td>E</td><td>l</td><td></td></tr>
+    <tr><td>91.001.198</td><td>Fogão Industrial 6 Bocas, Preto Sem Forno Compr 1.07 Metr, Larg 73 Cm, Alt 81 Cm</td><td>1</td><td></td><td>E</td><td>l</td><td></td></tr>
+    <tr><td>91.001.199</td><td>Fogareiro Redondo, Preto, Diâmetro 36 Cm, Altura 75 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.200</td><td>Fogareiro Redondo, Preto, Diâmetro 36 Cm, Altura 75 Cm</td><td>1</td><td></td><td>C</td><td>l</td><td></td></tr>
+    <tr><td>91.001.201</td><td>Fogareiro Quadrado, Preto, Diâmetro, 31x31 Cm, Altura 80 Cm</td><td>1</td><td></td><td>C</td><td>1</td><td></td></tr>
+    <tr><td>091.001.202 a 091.001.219</td><td>Ventiladores de Parede Arge, Preto 40 Cm</td><td>18</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.220</td><td>Ventiladores de Parede Arge, Preto 50 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.221</td><td>Ventilador Britânia de Coluna 40 Centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>091.001.222 a 091.001.226</td><td>Ventiladores Môndial de Coluna 40 Centímetros</td><td>5</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.227</td><td>Ventilador Delta de Coluna 50 Centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.228</td><td>Ventilador Môndial de Mesa 30 Centímetros</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.229</td><td>Bebedouro Inox 300 Litros Comprimento 1.05 Metro, Altura 60 Cm, Profundidade 61 Cm</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.230</td><td>Bebedouro Inox 100 Litros Comprimento 60 Metro, Altura 58 Cm, Profundidade 42 Cm</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+    <tr><td>91.001.231</td><td>Bebedouro Inox 100 Litros Comprimento 54 Metro, Altura 63 Cm, Profundidade 42 Cm</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+  </tbody>
+</table>
+
+
+<!-- G4 -->
+<div class="group-title G4 accordion">Grupo: G4 – Instrumentos Musicais</div>
+<table class="panel">
+<thead>
+<tr>
+<th>Registro Patrimonial (RP)</th>
+<th>Detalhamento do Material</th>
+<th>Quantidade</th>
+<th>Número de Série</th>
+<th>Estado de Conservação</th>
+<th>Localização do Bem</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>91.001.232</td><td>Instrumento Musical, Teclado Yamaha,  PSR E213</td><td>1</td><td>S4DTBN0005489</td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91001233</td><td>Instrumeto Musica, Baixo, Strinberg, JBS 55</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91001233</td><td>Instrumeto Musica, Guitarra, SEIZI, TAGIMA</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+<tr><td>91001233</td><td>Filtro de Linha, Wi Recomex, Com 8 Entradas</td><td>2</td><td></td><td>A</td><td>l</td><td></td></tr>
+ <!-- Novos itens -->
+ <tr><td></td><td>Instrumento Musical, Triângulo de ferro, Prata</td><td></td><td></td><td></td><td></td><td></td></tr>
+ <tr><td></td><td>Pedestal para Microfone, Vctar</td><td></td><td></td><td></td><td></td><td></td></tr>
+ <tr><td></td><td>Pedestal para Microfone, Sem Identificação</td><td></td><td></td><td></td><td></td><td></td></tr>
+ <tr><td></td><td>Pedestal para Microfone, RMV</td><td></td><td></td><td></td><td></td><td></td></tr>
+ <tr><td></td><td>Pedestral para Microfones, SM 8, Para 8 Microfones</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<!-- G5 -->
+<div class="group-title G5 accordion">Grupo: G5 – Equipamentos da Construção</div>
+
+<table class="panel">
+  <thead>
+    <tr>
+      <th>Registro Patrimonial (RP)</th>
+      <th>Detalhamento do Material</th>
+      <th>Quantidade</th>
+      <th>Número de Série</th>
+      <th>Estado de Conservação</th>
+      <th>Localização do Bem</th>
+      <th>Observações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr><td>91.001.237</td><td>Betoneira, Sem Identificação, e Sem Motor</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+    <tr><td>91.001.238</td><td>Ferramenta, Martelete Vonder, MPV 853, 127 Vlts, 850 Wats</td><td>1</td><td>MPV 85310050244</td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.239</td><td>Ferramenta, Serra Mármore Boch</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.240</td><td>Ferramenta, Serra Mármore Schulz</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.241</td><td>Ferramenta, Parafusadeira Brocks</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.242</td><td>Ferramenta, Serra Tico-Tico SKYL</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.243</td><td>Ferramenta, Parafusadeira Brocks</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.244</td><td>Ferramenta, Serra Elétrica de Madeira, Boch</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.245</td><td>Ferramenta, Plaina Elétrica pequena, Sem Identificação</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <!-- Novos itens -->
+    <tr><td></td><td>Ferramentas, Colheres de Pedreiro</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramentas, Pás, Binco redondo, cabo longo</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Plaina Elétrica, Sem Identificação</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Plaina Manual, Sem Identificação</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta , Enchada, Sem Identificação</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Alavanca de Ferro</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Picareta</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Rastelo</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramentas, Arco de Serra Compreto, Starret</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Arco de Serra Completo , Sem Identificação</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Tesoura Grande</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Serrote Pequeno</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Talhadeira</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Turquesa</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Machadinha Pequena</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramentas, Martelos</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramentas, Baldes de Construção</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramentas, Reguas de Pedreiro</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Ferramenta, Plumo de Mão</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Escada de Alumínio 4 degraus Altura 1.40 Metro, Largura 32 Centímetros</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Escada de Ferro 7 Degraus Sem Identificação</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+
+<!-- G6 -->
+<div class="group-title G6 accordion">Grupo: G6 – Bens Patrimoniais Diversos</div>
+
+<table class="panel">
+  <thead>
+    <tr>
+      <th>Registro Patrimonial (RP)</th>
+      <th>Detalhamento do Material</th>
+      <th>Quantidade</th>
+      <th>Número de Série</th>
+      <th>Estado de Conservação</th>
+      <th>Localização do Bem</th>
+      <th>Observações</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr><td>91.001.246</td><td>Cadeira de Rodas, para deficiente, CDS</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.247</td><td>Cadeira de Rodas, para deficiente, Guaribe</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.248</td><td>Andador Adulto, de Alumínio</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.249</td><td>Veículo VW Saveiro, Summer, Preto, Ano e Modelo 1996, a Gasolina, Placa CFC 4140</td><td>1</td><td></td><td>D</td><td>l</td><td></td></tr>
+    <tr><td>91.001.250</td><td>Compressor de Ar Amarelo G3 Press</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td>91.001.251</td><td>Compressor de Ar Vermelho Air Plus</td><td>1</td><td></td><td>E</td><td>l</td><td></td></tr>
+    <tr><td>91.001.252</td><td>Bomba de Água Pequena, Externa, Sem Identificação</td><td>1</td><td></td><td>A</td><td>l</td><td></td></tr>
+    <tr><td></td><td>Relogio de Parede Redondo, Diametro 30 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Caixa de Água Isdralit 5000 Litros</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Caixa de Água Fortilit 5000 Litros</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Caixa de Água Fortilit 1000 Litros Azul</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Botijão de Gáz, 13 Kilos</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Extintores, Pó químico, 6 Kilos</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Cones de Sinalizaçao, Preto e Amarelo</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Cones de Sinalizaçao, Amarelo e Branco</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Cones de Sinalização, Vermelho</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilhas, Pratos de Vidro</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilhas, Escumadeiras Pequena</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilha, Escumadeira Grande</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilhas Plastica, Plastivale, Comprimento 44 Cm, Largura 30, Profundidade 7 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilhas Plasticas, Plastivale, Comprimento 22 Cm, Largura 22 Cm, Profundidade 7 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilhas Plasticas, Plastivale, Comprimento 52 Cm, Largura 36 Cm, Profundidade 8,5 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilha Plastica, Plastivale, Comprimento 58 Cm, Largura 38 Cm, Profundidade 8,5 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilhas, Panelas de Alumínio Batido, Diâmetro 59 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td>Vasilha, Panela de Alumínio Batido, Diâmetro 49 Cm</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+</table>
+
+
+<div class="note">
+<p><strong>Nota:</strong> Para itens sem número de série ou com outras observações, as células estão em branco ou com a indicação apropriada.</p>
+</div>
+<script>
+    const accordions = document.querySelectorAll(".accordion");
+    accordions.forEach(acc => {
+        acc.addEventListener("click", function() {
+            this.classList.toggle("active");
+            const panel = this.nextElementSibling;
+            panel.style.display = panel.style.display === "block" ? "none" : "block";
+        });
+    });
+    </script>
+</body>
+</html>
